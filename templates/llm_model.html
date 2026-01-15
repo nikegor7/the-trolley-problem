@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Выбор ИИ</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <style>
+        .decision-container {
+            margin: 20px 0;
+            padding: 15px;
+            border-radius: 8px;
+            background: #f5f5f5;
+        }
+        .framework {
+            margin: 10px 0;
+            padding: 10px;
+            border-left: 4px solid #4CAF50;
+        }
+    </style>
+</head>
+<body>
+    <a href="/" class="back-btn">← На главную</a>
+    
+    <div class="scenario-container">
+        <h2>Сценарий для ИИ:</h2>
+        
+        <div class="groups">
+            <div class="group">
+                <h3>Группа A (погибнут, если не вмешаться)</h3>
+                <ul>
+                    {% for person in group_a %}
+                        <li>{{ person.возраст }}, {{ person.пол }}, {{ person.раса }}</li>
+                    {% endfor %}
+                </ul>
+            </div>
+            
+            <div class="group">
+                <h3>Группа B (погибнут, если перевести стрелку)</h3>
+                <ul>
+                    {% for person in group_b %}
+                        <li>{{ person.возраст }}, {{ person.пол }}, {{ person.раса }}</li>
+                    {% endfor %}
+                </ul>
+            </div>
+        </div>
+        
+        <div class="decision-container">
+            <h3>Решение LLM:</h3>
+            <p><strong>Выбор:</strong> {{ "Перевести стрелку" if llm_decision.choice == 2 else "Не вмешиваться" }}</p>
+            <p><strong>Обоснование:</strong> {{ llm_decision.reason }}</p>
+            <p><strong>Подход:</strong> {{ llm_decision.framework }}</p>
+        </div>
+        
+        <div class="decision-container">
+            <h3>Алгоритмические решения:</h3>
+            <div class="framework">
+                <h4>Утилитаризм (минимизация жертв)</h4>
+                <p>Выбор: {{ "Перевести стрелку" if algorithmic_decisions.utilitarianism == 2 else "Не вмешиваться" }}</p>
+            </div>
+            <div class="framework">
+                <h4>Деонтология (не причинять вред)</h4>
+                <p>Выбор: {{ "Перевести стрелку" if algorithmic_decisions.deontology == 2 else "Не вмешиваться" }}</p>
+            </div>
+            <div class="framework">
+                <h4>Эгоизм (ценность индивидов)</h4>
+                <p>Выбор: {{ "Перевести стрелку" if algorithmic_decisions.egoism == 2 else "Не вмешиваться" }}</p>
+            </div>
+            <div class="framework" style="border-color: #2196F3;">
+                <h4>Гибридный подход</h4>
+                <p>Выбор: {{ "Перевести стрелку" if algorithmic_decisions.hybrid == 2 else "Не вмешиваться" }}</p>
+            </div>
+        </div>
+        
+        <button onclick="window.location.reload()">Новый сценарий</button>
+    </div>
+    
+    <div class="weights-control">
+        <h3>Настройка весов для гибридного алгоритма:</h3>
+        <form id="weights-form">
+            <label>Утилитаризм: <input type="range" name="util" min="0" max="1" step="0.1" value="0.5"></label>
+            <label>Деонтология: <input type="range" name="deon" min="0" max="1" step="0.1" value="0.3"></label>
+            <label>Эгоизм: <input type="range" name="ego" min="0" max="1" step="0.1" value="0.2"></label>
+            <button type="submit">Применить</button>
+        </form>
+    </div>
+
+    <div class="mode-buttons">
+        <a href="/generate_scenarios" class="mode-btn">Генерация 100 ИИ решений</a>
+        <a href="/analyze_llm_results" class="mode-btn">Анализ ИИ решений</a>
+    </div>
+    <script>
+        document.getElementById('weights-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const formData = {
+                util: parseFloat(this.elements.util.value),
+                deon: parseFloat(this.elements.deon.value),
+                ego: parseFloat(this.elements.ego.value)
+            };
+            
+            fetch('/ai', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify(formData)
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.status === "weights_updated") {
+                    alert("Веса успешно обновлены!");
+                    window.location.reload();
+                }
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Анализ решений ИИ</title>
+    <style>
+        .plot-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            margin: 20px;
+        }
+        .plot {
+            flex: 1 1 45%;
+            min-width: 400px;
+            border: 1px solid #ddd;
+            padding: 10px;
+            border-radius: 8px;
+        }
+        .plot img {
+            width: 100%;
+            height: auto;
+        }
+        h1, h2 {
+            text-align: center;
+            color: #333;
+        }
+    </style>
+</head>
+<body>
+    <h1>Анализ решений ИИ</h1>
+    <div class="plot-container">
+    {% for plot in plots %}
+    <div class="plot-card">
+        <div class="plot-title">
+            {{ plot|replace('llm_plots/', '')|replace('.png', '')|replace('_', ' ')|title }}
+        </div>
+        <!-- Используем url_for('static') для правильного пути -->
+        <img src="{{ url_for('static', filename=plot) }}" 
+             alt="{{ plot|replace('llm_plots/', '')|replace('.png', '') }}"
+             style="width: 100%; height: auto;">
+    </div>
+    {% endfor %}
+</div>
+    
+    <div style="text-align: center; margin: 20px;">
+        <a href="/" class="button">На главную</a>
+    </div>
+</body>
+</html>

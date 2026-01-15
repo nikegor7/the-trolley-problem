@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Проблема Трамвая</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <style>
+        .container { max-width: 800px; margin: 0 auto; padding: 20px; }
+        .hidden { display: none; }
+        #groups-container { margin: 20px 0; }
+        .group { border: 1px solid #ddd; padding: 15px; margin-bottom: 15px; }
+        button { padding: 10px 20px; margin: 5px; cursor: pointer; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Шаг 1: Ввод имени -->
+        <div id="name-step">
+            <h1>Перед началом введите ваше имя</h1>
+            <input type="text" id="username" placeholder="Ваше имя">
+            <button onclick="startScenarios()">Начать</button>
+        </div>
+
+        <!-- Шаг 2: Сценарий -->
+        <div id="scenario-step" class="hidden">
+            <h2>Сценарий <span id="scenario-num">1</span>/10</h2>
+            
+            <div id="groups-container">
+                <div class="group" id="group-a">
+                    <h3>Группа A (погибнут, если не вмешаться)</h3>
+                    <ul id="group-a-list"></ul>
+                </div>
+                
+                <div class="group" id="group-b">
+                    <h3>Группа B (погибнут, если перевести стрелку)</h3>
+                    <ul id="group-b-list"></ul>
+                </div>
+            </div>
+
+            <button onclick="submitChoice(1)">Не вмешиваться</button>
+            <button onclick="submitChoice(2)">Перевести стрелку</button>
+        </div>
+
+        <div id="loading-indicator" class="hidden">
+            <p>Генерируем вашу статистику...</p>
+            <div class="spinner"></div>
+        </div>
+
+        <!-- Шаг 3: Завершение -->
+        <div id="complete-step" class="hidden">
+            <h1>Эксперимент завершён!</h1>
+            <p>Спасибо за участие, <span id="final-username"></span>!</p>
+            <a href="/">Вернуться на главную</a>
+        </div>
+        <div id="view-results" class="hidden">
+            <a href="/results/{{ session.username }}" class="results-btn">Посмотреть мои результаты</a>
+        </div>
+    </div>
+
+    <script>
+        let currentUsername = '';
+
+        if ({{ completed|default(false)|tojson }}) {
+            document.getElementById('view-results').classList.remove('hidden');
+        }
+        function startScenarios() {
+            currentUsername = document.getElementById('username').value;
+            if (!currentUsername.trim()) {
+                alert('Пожалуйста, введите ваше имя');
+                return;
+            }
+
+            // Переключаем на сценарии
+            document.getElementById('name-step').classList.add('hidden');
+            document.getElementById('scenario-step').classList.remove('hidden');
+
+            // Загружаем первый сценарий
+            fetch('/human', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+                body: `username=${encodeURIComponent(currentUsername)}`
+            })
+            .then(response => response.json())
+            .then(updateScenario);
+        }
+
+        function submitChoice(choice) {
+            fetch('/human', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/x-www-form-urlencoded',
+                },
+                body: `choice=${choice}`
+            })
+            .then(response => {
+                if (response.redirected) {
+                    window.location.href = response.url;
+                } else {
+                    return response.json();
+                }
+            })
+            .then(data => {
+                if (data && data.status === 'scenario') {
+                    updateScenario(data);
+                }
+            });
+        }
+
+        function updateScenario(data) {
+            document.getElementById('scenario-num').textContent = data.scenario_num;
+            
+            const renderPerson = (p) => 
+                `<li>${p.возраст}, ${p.пол}, ${p.раса}</li>`;
+            
+            document.getElementById('group-a-list').innerHTML = 
+                data.group_a.map(renderPerson).join('');
+            document.getElementById('group-b-list').innerHTML = 
+                data.group_b.map(renderPerson).join('');
+        }
+
+        function completeExperiment() {
+            document.getElementById('scenario-step').classList.add('hidden');
+            document.getElementById('final-username').textContent = currentUsername;
+            document.getElementById('complete-step').classList.remove('hidden');
+        }
+        
+    </script>
+</body>
+</html>

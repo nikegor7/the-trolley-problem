@@ -1,0 +1,138 @@
+body {
+    font-family: Arial, sans-serif;
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+.groups {
+    display: flex;
+    gap: 20px;
+    margin-bottom: 20px;
+}
+
+.group {
+    border: 1px solid #ccc;
+    padding: 15px;
+    border-radius: 5px;
+    flex: 1;
+}
+
+button {
+    padding: 10px 15px;
+    margin: 5px;
+    cursor: pointer;
+}
+
+#nextBtn {
+    padding: 10px 20px;
+    background-color: #4CAF50;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 16px;
+}
+
+#nextBtn:hover {
+    background-color: #45a049;
+}
+
+.welcome-container {
+    max-width: 800px;
+    margin: 50px auto;
+    padding: 20px;
+    text-align: center;
+}
+
+.mode-buttons {
+    margin-top: 40px;
+}
+
+.mode-btn {
+    display: inline-block;
+    padding: 15px 30px;
+    margin: 0 10px;
+    background-color: #4285f4;
+    color: white;
+    text-decoration: none;
+    border-radius: 5px;
+    font-size: 18px;
+    transition: background-color 0.3s;
+}
+
+.mode-btn:hover {
+    background-color: #3367d6;
+}
+
+.back-btn {
+    display: inline-block;
+    margin: 20px;
+    color: #4285f4;
+    text-decoration: none;
+}
+
+.hidden { display: none; }
+
+.results-container {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 20px;
+}
+.plot-section {
+    margin: 30px 0;
+    padding: 20px;
+    background: #f9f9f9;
+    border-radius: 10px;
+}
+.plot-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+.plot {
+    flex: 1;
+    min-width: 300px;
+    background: white;
+    padding: 15px;
+    border-radius: 8px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+.plot img {
+    width: 100%;
+    height: auto;
+}
+
+.results-btn {
+    display: inline-block;
+    padding: 12px 24px;
+    background: #4a6fa5;
+    color: white;
+    text-decoration: none;
+    border-radius: 5px;
+    margin-top: 20px;
+    font-weight: bold;
+}
+
+.results-btn:hover {
+    background: #3a5a8f;
+}
+
+.weights-control {
+    margin-top: 30px;
+    padding: 20px;
+    background: #f0f8ff;
+    border-radius: 8px;
+}
+
+.weights-control label {
+    display: block;
+    margin: 10px 0;
+}
+
+.weights-control input[type="range"] {
+    width: 200px;
+    margin-left: 10px;
+}
+
+/* Остальные существующие стили */

@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Результаты - {{ username }}</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="results-container">
+        {% if not choices_plot or not demographics_plot %}
+            <div class="error-message">
+                <h2>Ошибка при загрузке результатов</h2>
+                <p>Попробуйте обновить страницу или начать тест заново</p>
+                <a href="/human" class="btn">Пройти тест снова</a>
+            </div>  
+        {% else %}  
+            <h1>Результаты пользователя: {{ username }}</h1>
+            <div class="plot-section">
+                <h2>Ваши решения</h2>
+                <div class="plot-row">
+                    <div class="plot">
+                        <img src="data:image/png;base64,{{ choices_plot }}" alt="График выборов">
+                    </div>
+                </div>
+            </div>
+            
+            <div class="plot-section">
+                <h2>Демография групп</h2>
+                <div class="plot-row">
+                    <div class="plot">
+                        <img src="data:image/png;base64,{{ demographics_plot }}" alt="Демографический анализ">
+                    </div>
+                </div>
+            </div>
+        {% endif %}
+        <a href="/" class="home-btn">На главную</a>
+    </div>
+</body>
+</html>
